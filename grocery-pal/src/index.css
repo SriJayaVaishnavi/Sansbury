@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* SmartShop Mobile Grocery App Design System 
+Mobile-first orange/white theme with smooth animations
+*/
+
+@layer base {
+  :root {
+    /* App Background & Text */
+    --background: 0 0% 98%;
+    --foreground: 25 15% 15%;
+
+    /* Cards & Surfaces */
+    --card: 0 0% 100%;
+    --card-foreground: 25 15% 15%;
+
+    /* Popover & Overlays */
+    --popover: 0 0% 100%;
+    --popover-foreground: 25 15% 15%;
+
+    /* SmartShop Orange Primary */
+    --primary: 25 100% 55%;
+    --primary-foreground: 0 0% 100%;
+    --primary-soft: 25 100% 96%;
+    --primary-glow: 25 100% 65%;
+
+    /* Subtle Grays */
+    --secondary: 25 10% 95%;
+    --secondary-foreground: 25 15% 25%;
+
+    /* Muted Elements */
+    --muted: 25 8% 92%;
+    --muted-foreground: 25 10% 50%;
+
+    /* Accent & Highlights */
+    --accent: 25 100% 92%;
+    --accent-foreground: 25 50% 30%;
+
+    /* Allergy Alert Red */
+    --destructive: 0 85% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --alert-bg: 0 85% 95%;
+    --alert-border: 0 85% 85%;
+
+    /* Borders & Inputs */
+    --border: 25 15% 88%;
+    --input: 25 15% 88%;
+    --ring: 25 100% 55%;
+
+    /* Mobile-Friendly Radius */
+    --radius: 0.75rem;
+
+    /* Success & Positive Actions */
+    --success: 145 65% 45%;
+    --success-foreground: 0 0% 100%;
+    --success-soft: 145 65% 95%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-soft: linear-gradient(180deg, hsl(var(--primary-soft)), hsl(var(--background)));
+    --gradient-alert: linear-gradient(135deg, hsl(var(--destructive)), hsl(0 85% 65%));
+
+    /* Shadows */
+    --shadow-soft: 0 2px 8px hsl(var(--primary) / 0.1);
+    --shadow-medium: 0 4px 16px hsl(var(--primary) / 0.15);
+    --shadow-strong: 0 8px 32px hsl(var(--primary) / 0.2);
+    --shadow-alert: 0 4px 16px hsl(var(--destructive) / 0.3);
+
+    /* Mobile Spacing */
+    --mobile-padding: 1rem;
+    --mobile-gap: 0.75rem;
+  }
+
+  .dark {
+    /* Keep the same light theme for mobile consistency */
+    --background: 0 0% 98%;
+    --foreground: 25 15% 15%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  /* Mobile-optimized defaults */
+  html {
+    @apply text-base;
+  }
+  
+  /* Smooth transitions */
+  * {
+    @apply transition-colors duration-200;
+  }
+}
+
+@layer components {
+  /* Mobile Tap Targets */
+  .tap-target {
+    @apply min-h-[44px] min-w-[44px] flex items-center justify-center;
+  }
+
+  /* Scan Button Animation */
+  .scan-pulse {
+    @apply animate-pulse bg-gradient-to-br from-primary to-primary-glow;
+  }
+
+  /* Bottom Sheet */
+  .bottom-sheet {
+    @apply fixed bottom-0 left-0 right-0 bg-card rounded-t-2xl shadow-strong z-50;
+    box-shadow: var(--shadow-strong);
+  }
+
+  /* Allergy Alert Shake */
+  .alert-shake {
+    animation: shake 0.5s ease-in-out infinite;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
+  }
+
+  /* Mobile Grid */
+  .mobile-grid {
+    @apply grid grid-cols-2 gap-3 p-4;
+  }
+
+  /* Recommendation Carousel */
+  .recommendation-scroll {
+    @apply flex gap-3 overflow-x-auto pb-2 scrollbar-hide;
+    scroll-snap-type: x mandatory;
+  }
+
+  .recommendation-item {
+    @apply flex-shrink-0 snap-start;
+  }
+
+  /* Hide scrollbar */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
